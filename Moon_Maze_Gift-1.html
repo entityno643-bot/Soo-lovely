@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moon Maze Gift</title>
+<style>
+body{margin:0;background:#0f0f0f;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center}
+#game{display:grid;grid-template-columns:repeat(10,40px);gap:2px;margin:20px}
+.cell{width:40px;height:40px;background:#222;display:flex;align-items:center;justify-content:center;font-size:22px}
+.wall{background:#1e88e5}
+.ctrl{display:flex;flex-direction:column;align-items:center;gap:8px}
+.row{display:flex;gap:10px}
+button{width:60px;height:60px;border-radius:50%;border:none;background:#333;color:#fff;font-size:22px}
+button:active{background:#ffd54f;color:#000}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+#card{background:#111;border:1px solid #444;padding:20px;border-radius:12px;max-width:300px}
+</style>
+</head>
+<body>
+<h2>🌙 Moon Maze</h2>
+<div id="game"></div>
+<div class="ctrl">
+<button onclick="move(0,-1)">▲</button>
+<div class="row">
+<button onclick="move(-1,0)">◀</button>
+<button onclick="move(1,0)">▶</button>
+</div>
+<button onclick="move(0,1)">▼</button>
+</div>
+<div id="overlay"><div id="card">
+<h3>💝</h3>
+<p>Hé hé 🌙</p><p>Em tìm được quà rồi nha!</p><p>Nhưng bất ngờ là...</p>
+<p>🎁 Quà của iu chính là anhh.</p>
+<p>Anh iu Nguyệt của anh lém á :></p>
+<p>iu em nhất lunn :>> ❤️</p><br>
+<button onclick="closeGift()">🤍 Ôm anh</button>
+</div></div>
+<script>
+const map=["1111111111","1001000101","1001010101","1011010001","1000011101","1110100001","1000101011","1010100101","1000010001","1111111111"];
+let p={x:1,y:1}; const gift={x:8,y:8};
+const game=document.getElementById("game"),overlay=document.getElementById("overlay");
+function draw(){game.innerHTML="";for(let y=0;y<10;y++){for(let x=0;x<10;x++){let d=document.createElement("div");d.className="cell";if(map[y][x]=="1")d.classList.add("wall");if(x==p.x&&y==p.y)d.textContent="🌙";else if(x==gift.x&&y==gift.y)d.textContent="🎁";game.appendChild(d);}}}
+function move(dx,dy){let nx=p.x+dx,ny=p.y+dy;if(map[ny][nx]=="1")return;p.x=nx;p.y=ny;draw();if(p.x==gift.x&&p.y==gift.y)setTimeout(()=>overlay.style.display="flex",400);}
+function closeGift(){overlay.style.display="none";}
+document.addEventListener("keydown",e=>{if(e.key=="ArrowUp")move(0,-1);if(e.key=="ArrowDown")move(0,1);if(e.key=="ArrowLeft")move(-1,0);if(e.key=="ArrowRight")move(1,0);});
+draw();
+</script>
+</body></html>
